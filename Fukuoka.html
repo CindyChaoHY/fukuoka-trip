@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福岡跨年 5 天 4 夜自由行｜大字清晰行程表</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Noto Sans TC for high readability on mobile -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans TC', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-variant-numeric: tabular-nums;
+    }
+    body {
+      background-color: #F7F6F2;
+      color: #1E293B;
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Large Mobile Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[90%] max-w-md">
+    <div class="bg-slate-900 text-white text-base font-bold px-5 py-3.5 rounded-2xl shadow-2xl flex items-center justify-center gap-2.5 border border-slate-700">
+      <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400 shrink-0"></i>
+      <span id="toast-msg">已複製日文地點</span>
+    </div>
+  </div>
+
+  <!-- Clean High-Contrast Header -->
+  <header class="bg-slate-900 text-white px-4 pt-5 pb-5 shadow-md">
+    <div class="max-w-xl mx-auto">
+      <div class="inline-block bg-rose-600 text-white text-sm font-bold px-3.5 py-1 rounded-lg mb-2">
+        12/31 (四) ～ 01/04 (一) ・ 5天4夜
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-wide leading-snug">
+        福岡跨年自由行
+      </h1>
+      <p class="text-base text-slate-300 mt-1">
+        住宿：博多火星花園酒店（連住4晚）
+      </p>
+
+      <!-- 1-Tap Quick Info Toggle (Hotel, Flights, Yufuin no Mori Seats) -->
+      <div class="mt-4">
+        <button
+          id="toggle-info-btn"
+          type="button"
+          class="w-full min-h-[52px] bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] transition rounded-2xl px-4 py-3 flex items-center justify-between font-extrabold text-base sm:text-lg shadow-sm"
+        >
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="info" class="w-6 h-6 text-rose-600 shrink-0"></i>
+            <span>住宿・航班・車票速查</span>
+          </span>
+          <span id="toggle-info-label" class="text-sm font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-xl">
+            點我展開
+          </span>
+        </button>
+
+        <!-- Quick Reference Drawer -->
+        <div id="quick-info-drawer" class="hidden mt-3 space-y-3 text-slate-900">
+          <!-- Hotel Box -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <div class="text-sm font-bold text-rose-600 mb-1">🏨 連住 4 晚飯店（給計程車司機看）</div>
+            <div class="text-xl font-black text-slate-900">博多火星花園酒店</div>
+            <div class="text-base font-bold text-slate-600 mt-0.5">マースガーデンホテル博多</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              <button
+                type="button"
+                onclick="copyText('マースガーデンホテル博多')"
+                class="min-h-[48px] bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-900 font-bold text-base rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition"
+              >
+                <i data-lucide="copy" class="w-5 h-5"></i>
+                <span>複製日文給司機</span>
+              </button>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=マースガーデンホテル博多"
+                target="_blank"
+                rel="noopener"
+                class="min-h-[48px] bg-blue-800 hover:bg-blue-900 active:scale-95 text-white font-bold text-base rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition"
+              >
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <span>開啟飯店地圖</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Flights Box -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <div class="text-sm font-bold text-sky-700 mb-2">✈️ 長榮航空來回班機</div>
+            <div class="space-y-2 text-base">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-wrap justify-between gap-1">
+                <span class="font-black text-slate-900">去程 BR106</span>
+                <span class="font-bold text-slate-700">12/31 (四) 11:15 抵達福岡</span>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-wrap justify-between gap-1">
+                <span class="font-black text-slate-900">回程 BR105</span>
+                <span class="font-bold text-slate-700">01/04 (一) 12:15 福岡起飛</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Train Seats Box -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <div class="text-sm font-bold text-emerald-700 mb-2">🚆 01/01 (五) 由布院之森座位</div>
+            <div class="space-y-2 text-base">
+              <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                <div class="font-black text-emerald-950">去程 09:17 博多 ➔ 11:31 由布院</div>
+                <div class="font-bold text-emerald-800 mt-0.5">第 2 車廂（Car 2）：3A、3B、4A、4B、4C</div>
+              </div>
+              <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                <div class="font-black text-emerald-950">回程 17:17 由布院 ➔ 19:27 博多</div>
+                <div class="font-bold text-emerald-800 mt-0.5">第 5 車廂（Car 5）：11A、11B、12A、12B、12C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Sheet Live Sync Bar (No git push needed after setup) -->
+      <div class="mt-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-slate-300 bg-slate-800/80 rounded-xl px-3.5 py-2 border border-slate-700">
+        <div class="flex items-center gap-2 truncate">
+          <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="sync-status" class="truncate">目前使用內建最新行程</span>
+        </div>
+        <button
+          type="button"
+          id="open-sheet-modal-btn"
+          class="shrink-0 bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg transition"
+        >
+          ⚙️ 綁定試算表
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Google Sheet Config Modal (No alert/confirm used) -->
+  <div id="sheet-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-black text-slate-900">Google 試算表即時連動設定</h2>
+        <button type="button" id="close-sheet-modal-btn" class="p-2 text-slate-500 hover:text-slate-900 rounded-xl">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-base text-slate-700">
+        <p class="font-medium">
+          綁定後，只要在手機或電腦修改 Google 試算表，親友重整網頁就會立刻看到最新行程，完全不用再改程式碼或推版！
+        </p>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm space-y-1.5">
+          <div class="font-black text-slate-900">📋 試算表第一列（標題列）請依序填入：</div>
+          <code class="block bg-white p-2 rounded border border-slate-200 text-xs font-mono text-rose-700 overflow-x-auto">
+            day | time | categories | title | note | jpName | soloHeading | soloDesc | soloShops
+          </code>
+          <p class="text-xs text-slate-600 pt-1">
+            • <strong>day</strong>：填數字 <code>1</code> 到 <code>5</code><br/>
+            • <strong>categories</strong>：多個類別用逗號隔開（如：<code>交通,飯店</code>）<br/>
+            • <strong>共用設定</strong>：試算表右上角「共用」請設為「<strong>知道連結的任何人 ➔ 檢視者</strong>」
+          </p>
+        </div>
+
+        <div>
+          <label for="sheet-url-input" class="block text-sm font-black text-slate-900 mb-1">
+            貼上你的 Google 試算表網址（或 CSV 匯出連結）：
+          </label>
+          <input
+            id="sheet-url-input"
+            type="url"
+            placeholder="https://docs.google.com/spreadsheets/d/..."
+            class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-base"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+          <button
+            type="button"
+            id="save-sheet-btn"
+            class="min-h-[48px] bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl px-4 py-2.5 transition"
+          >
+            儲存並同步試算表
+          </button>
+          <button
+            type="button"
+            id="reset-sheet-btn"
+            class="min-h-[48px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl px-4 py-2.5 transition"
+          >
+            恢復使用內建行程
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Large Day Switcher Bar -->
+  <nav aria-label="選擇天數" class="sticky top-0 z-30 bg-white border-b-2 border-slate-200 shadow-sm">
+    <div class="max-w-xl mx-auto px-2 py-2.5">
+      <div id="day-buttons" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-xl mx-auto px-4 pt-5">
+    <!-- Day Banner -->
+    <div id="day-banner" class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm mb-5"></div>
+
+    <!-- Itinerary Cards List -->
+    <div id="schedule-list" class="space-y-4"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Set PRESET_GOOGLE_SHEET_URL once so everyone gets live
+    // updates from your Google Sheet without needing any git push.
+    // =========================================================================
+    const PRESET_GOOGLE_SHEET_URL = '';
+
+    // Built-in 5-day Fukuoka itinerary fallback
+    const DEFAULT_ITINERARY = [
+      {
+        day: 1,
+        btnTitle: 'Day 1',
+        btnDate: '12/31 (四)',
+        heading: 'Day 1｜抵達福岡 → 博多輕鬆走',
+        summary: '搭乘長榮 BR106 抵達福岡，先到飯店寄放行李，中午吃一蘭、參拜櫛田神社，下午逛博多運河城，晚上吃海鮮爐端燒。',
+        items: [
+          {
+            time: '11:15',
+            categories: ['機場'],
+            title: '抵達福岡機場（長榮 BR106）',
+            note: '下飛機後依指標前往入境審查與提領行李。',
+            jpName: '福岡空港',
+            mapQuery: '福岡空港'
+          },
+          {
+            time: '11:15 - 13:00',
+            categories: ['交通', '飯店'],
+            title: '入境手續 ＋ 搭計程車至飯店寄放行李',
+            note: '搭計程車前往「博多火星花園酒店」寄放行李，車資約 1,900～2,400 日圓。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          },
+          {
+            time: '13:00 - 13:30',
+            categories: ['交通'],
+            title: '博多車站兌換「由布院之森」車票',
+            note: '前往博多車站換票（若提早到機場，也可直接在機場櫃檯兌換）。',
+            jpName: '博多駅',
+            mapQuery: '博多駅'
+          },
+          {
+            time: '13:30 - 14:00',
+            categories: ['交通'],
+            title: '搭乘七隈線往櫛田方向 ➔ 櫛田神社前站',
+            note: '只需搭乘 1 站即可抵達櫛田神社前站。',
+            jpName: '櫛田神社前駅',
+            mapQuery: '櫛田神社前駅'
+          },
+          {
+            time: '14:00 - 15:00',
+            categories: ['餐廳'],
+            title: '午餐：一蘭 博多運河城店 或 一蘭拉麵 總本店',
+            note: '依現場排隊與步行路線選擇一蘭博多運河城店或一蘭總本店用餐。',
+            jpName: '一蘭 キャナルシティ博多店',
+            mapQuery: '一蘭 キャナルシティ博多店'
+          },
+          {
+            time: '15:00 - 15:40',
+            categories: ['景點'],
+            title: '櫛田神社參拜・買梳子御守',
+            note: '博多在地信仰中心，可順便挑選特色的梳子御守。',
+            jpName: '櫛田神社',
+            mapQuery: '櫛田神社'
+          },
+          {
+            time: '15:40 - 17:30',
+            categories: ['景點'],
+            title: '博多運河城逛街',
+            note: '大型購物中心，可看噴水秀、逛街或找地方坐著休息。',
+            jpName: 'キャナルシティ博多',
+            mapQuery: 'キャナルシティ博多',
+            soloShopping: {
+              heading: '各自逛街・非全員同行（博多運河城一帶）',
+              desc: '以下為各自前往逛街的店家，非全員同行，可依各自步調自由安排：',
+              shops: [
+                { name: 'alpen 博多運河城', detail: '戶外與運動用品選購' },
+                { name: 'Disney Store 博多キャナルシティ店', detail: '迪士尼商店（各自逛街）' },
+                { name: '無印良品 博多運河城店', detail: '生活雜貨與服飾（各自逛街）' }
+              ]
+            }
+          },
+          {
+            time: '17:30 - 18:00',
+            categories: ['交通'],
+            title: '從博多運河城步行前往晚餐餐廳',
+            note: '由運河城散步走過去，步行約 9 分鐘。',
+            jpName: '博多海鮮 うお田',
+            mapQuery: '博多海鮮 うお田'
+          },
+          {
+            time: '18:00 - 19:30',
+            categories: ['餐廳'],
+            title: '晚餐：Hakata Seafood Uoden（已訂位）',
+            note: '晚餐已預約，用餐時間為 90 分鐘，請準時入座。',
+            jpName: '博多海鮮 うお田',
+            mapQuery: '博多海鮮 うお田',
+            highlight: true
+          },
+          {
+            time: '19:30 - 21:00',
+            categories: ['景點', '飯店'],
+            title: '附近散步走走，返回博多飯店休息',
+            note: '晚間視體力在附近輕鬆走走，再回博多火星花園酒店休息。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          }
+        ]
+      },
+      {
+        day: 2,
+        btnTitle: 'Day 2',
+        btnDate: '01/01 (五)',
+        heading: 'Day 2｜由布院溫泉散策',
+        summary: '元旦搭乘觀光列車「由布院之森」往返由布院，漫步金鱗湖與湯之坪街道，晚上回到博多休息。',
+        items: [
+          {
+            time: '07:30 - 08:30',
+            categories: ['飯店', '餐廳'],
+            title: '享用飯店早餐',
+            note: '在博多火星花園酒店吃早餐，準備出門搭車。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          },
+          {
+            time: '08:30 - 09:00',
+            categories: ['交通'],
+            title: '前往「由布院之森」搭乘地點',
+            note: '提早前往月台候車，途中可先在便利商店買點車上吃的點心或飲料。',
+            jpName: 'JR博多駅',
+            mapQuery: 'JR博多駅'
+          },
+          {
+            time: '09:17 - 11:31',
+            categories: ['交通'],
+            title: '搭乘 由布院之森（去程）',
+            note: '指定席在第 2 車廂（Car 2）：3A、3B、4A、4B、4C。',
+            jpName: '由布院駅',
+            mapQuery: '由布院駅',
+            highlight: true
+          },
+          {
+            time: '11:35 - 13:00',
+            categories: ['景點', '餐廳'],
+            title: '散步前往金鱗湖附近吃午餐',
+            note: '抵達由布院後往金鱗湖方向慢慢散步，順便享用午餐。',
+            jpName: '金鱗湖',
+            mapQuery: '金鱗湖'
+          },
+          {
+            time: '13:00 - 16:40',
+            categories: ['景點'],
+            title: '湯之坪街道商店街逛逛',
+            note: '由布院最熱鬧的散步街道，有許多特色小店、點心與咖啡廳。',
+            jpName: '湯の坪街道',
+            mapQuery: '湯の坪街道'
+          },
+          {
+            time: '16:40 - 17:15',
+            categories: ['景點'],
+            title: '便利商店採買點心與伴手禮',
+            note: '搭車前在便利商店補齊回程點心或伴手禮。',
+            jpName: '由布院駅 周辺 コンビニ',
+            mapQuery: '由布院駅'
+          },
+          {
+            time: '17:17 - 19:27',
+            categories: ['交通'],
+            title: '搭乘 由布院之森（回程）',
+            note: '指定席在第 5 車廂（Car 5）：11A、11B、12A、12B、12C。',
+            jpName: 'JR博多駅',
+            mapQuery: 'JR博多駅',
+            highlight: true
+          },
+          {
+            time: '19:30 -',
+            categories: ['交通', '飯店'],
+            title: '回到博多，自由活動或回飯店休息',
+            note: '回到博多後可依體力自由活動，或直接回博多火星花園酒店休息。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          }
+        ]
+      },
+      {
+        day: 3,
+        btnTitle: 'Day 3',
+        btnDate: '01/02 (六)',
+        heading: 'Day 3｜太宰府文化日＋鍋物',
+        summary: '早上搭車到柳川坐遊船、吃蒸籠鰻魚飯，下午轉往太宰府參拜天滿宮與吃梅枝餅，晚上回博多吃鍋物。',
+        items: [
+          {
+            time: '07:30 - 08:20',
+            categories: ['飯店', '餐廳'],
+            title: '享用飯店早餐',
+            note: '在飯店享用早餐後準備出發。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          },
+          {
+            time: '08:20 - 08:40',
+            categories: ['交通'],
+            title: '從博多搭乘地下鐵機場線（橘線）至天神站',
+            note: '搭乘橘色機場線前往天神方向。',
+            jpName: '天神駅',
+            mapQuery: '天神駅'
+          },
+          {
+            time: '08:40 - 09:00',
+            categories: ['交通'],
+            title: '天神站換票',
+            note: '於天神站辦理西鐵相關票券兌換。',
+            jpName: '西鉄福岡（天神）駅',
+            mapQuery: '西鉄福岡（天神）駅'
+          },
+          {
+            time: '09:00 - 10:00',
+            categories: ['交通'],
+            title: '搭乘西鐵（紅線）前往柳川',
+            note: '建議搭乘特急或急行列車，車程約 50 分鐘。',
+            jpName: '西鉄柳川駅',
+            mapQuery: '西鉄柳川駅'
+          },
+          {
+            time: '10:00 - 11:30',
+            categories: ['景點', '交通'],
+            title: '柳川遊船（單程約 60～70 分鐘）',
+            note: '搭乘接駁車至乘船場報到；遊船單程約 60～70 分鐘，下船點在「沖端」區域。',
+            jpName: '柳川川下り 沖端乗船場',
+            mapQuery: '柳川川下り 沖端乗船場'
+          },
+          {
+            time: '11:30 - 13:00',
+            categories: ['餐廳', '景點'],
+            title: '沖端散步 ＆ 吃蒸籠鰻魚飯',
+            note: '下船處就是鰻魚飯一級戰區（如元祖本吉屋、若松屋），建議早點排隊避開正午人潮。',
+            jpName: '元祖本吉屋 沖端本店',
+            mapQuery: '元祖本吉屋 沖端本店'
+          },
+          {
+            time: '13:00 - 14:30',
+            categories: ['交通'],
+            title: '回西鐵柳川站 ➔ 轉車前往太宰府',
+            note: '搭免費接駁車或公車回西鐵柳川站；搭西鐵至「西鐵二日市站」轉太宰府線，車程約 45 分鐘。',
+            jpName: '太宰府駅',
+            mapQuery: '太宰府駅'
+          },
+          {
+            time: '14:30 - 17:00',
+            categories: ['景點', '餐廳'],
+            title: '太宰府表參道 ＆ 太宰府天滿宮',
+            note: '逛特色星巴克、品嚐現烤梅枝餅，並參拜太宰府天滿宮。',
+            jpName: '太宰府天満宮',
+            mapQuery: '太宰府天満宮'
+          },
+          {
+            time: '17:00 - 18:00',
+            categories: ['交通'],
+            title: '搭西鐵返回福岡天神，再回博多',
+            note: '從太宰府站回天神約 30 分鐘，再轉乘回博多。',
+            jpName: '博多駅',
+            mapQuery: '博多駅'
+          },
+          {
+            time: '18:00 - 19:00',
+            categories: ['餐廳'],
+            title: '晚餐：喜水丸 或 博多華味鳥',
+            note: '請密切注意可訂位時間，依預約時段前往用餐。',
+            jpName: '博多華味鳥 博多駅前店',
+            mapQuery: '博多華味鳥 博多駅前店',
+            highlight: true
+          },
+          {
+            time: '19:00 -',
+            categories: ['飯店', '景點'],
+            title: '周邊逛逛或回飯店休息',
+            note: '晚餐後可周邊散步或直接回博多火星花園酒店休息。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          }
+        ]
+      },
+      {
+        day: 4,
+        btnTitle: 'Day 4',
+        btnDate: '01/03 (日)',
+        heading: 'Day 4｜天神＋博多購物日',
+        summary: '白天逛天神地下街、福岡 PARCO 或博多運河城，下午逛博多車站地下街與周邊，晚上吃拉麵（可依情況調整）。',
+        items: [
+          {
+            time: '07:30 - 09:30',
+            categories: ['飯店', '餐廳'],
+            title: '享用飯店早餐',
+            note: '今天步調較輕鬆，吃飽早餐再出門逛街。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          },
+          {
+            time: '09:30 - 14:00',
+            categories: ['景點'],
+            title: '方案一：天神地下街、福岡 PARCO 等天神逛街\n方案二：博多運河城補逛',
+            note: '可選天神地下街與福岡 PARCO 一帶，或若第一天在博多運河城沒逛夠可選方案二。',
+            jpName: '福岡パルコ',
+            mapQuery: '福岡パルコ',
+            soloShopping: {
+              heading: '各自逛街・非全員同行（天神／博多車站區）',
+              desc: '以下為各自採買的商店清單，非全員同行，依個人興趣分開前往即可：',
+              shops: [
+                { name: 'Disney Store 福岡パルコ店', detail: '位於福岡 PARCO（天神區・各自逛街）' },
+                { name: 'mofusand もふもふストア', detail: '貓咪周邊專賣店（各自逛街）' },
+                { name: 'Disney Store ミュプラザ博多店', detail: '位於博多車站旁 MU PLAZA（各自逛街）' },
+                { name: '無印良品 AMU PLAZA博多店', detail: '位於博多車站 AMU PLAZA（各自逛街）' },
+                { name: '3COINS アミュエスト博多店', detail: '位於博多車站 AMU EST（各自逛街）' },
+                { name: '哥斯拉商店 博多', detail: '哥吉拉主題商店（各自逛街）' },
+                { name: 'Yodobashi Hakata GiGOヨドバシ博多', detail: '電器賣場與 GiGO 夾娃娃/遊樂區（各自逛街）' },
+                { name: '明太子醬 福太郎', detail: '明太子醬伴手禮採買（各自逛街）' }
+              ]
+            }
+          },
+          {
+            time: '14:00 - 18:00',
+            categories: ['景點'],
+            title: '博多車站地下街、周邊逛逛',
+            note: '回到博多車站地下街與周邊繼續逛街或休息。',
+            jpName: '博多駅地下街',
+            mapQuery: '博多駅地下街'
+          },
+          {
+            time: '18:00 - 20:00',
+            categories: ['餐廳'],
+            title: '晚餐：吃拉麵（時間與店家可調整）',
+            note: '晚餐安排吃拉麵，可依當天逛街進度與食量彈性調整。',
+            jpName: '博多駅 ラーメン',
+            mapQuery: '博多駅 ラーメン'
+          }
+        ]
+      },
+      {
+        day: 5,
+        btnTitle: 'Day 5',
+        btnDate: '01/04 (一)',
+        heading: 'Day 5｜回程',
+        summary: '早餐後退房搭計程車前往福岡機場，辦理登機與免稅店購物，搭乘 BR105 班機返回台灣。',
+        items: [
+          {
+            time: '07:30 - 08:40',
+            categories: ['飯店', '餐廳'],
+            title: '享用飯店早餐',
+            note: '在飯店享用最後一天的早餐，並整理好隨身與託運行李。',
+            jpName: 'マースガーデンホテル博多',
+            mapQuery: 'マースガーデンホテル博多'
+          },
+          {
+            time: '08:40 - 09:30',
+            categories: ['飯店', '交通'],
+            title: '退房 ➔ 搭計程車前往福岡機場',
+            note: '辦理退房後搭計程車去機場，車資約 2,000～2,500 日圓，車程約 15 分鐘。',
+            jpName: '福岡空港 国際線',
+            mapQuery: '福岡空港 国際線'
+          },
+          {
+            time: '09:30 - 12:15',
+            categories: ['機場'],
+            title: '託運行李、出境審查、逛免稅店',
+            note: '抵達機場後辦理託運與出境手續，留時間逛免稅店並前往登機門。',
+            jpName: '福岡空港 国際線免税店',
+            mapQuery: '福岡空港 国際線'
+          },
+          {
+            time: '12:15 -',
+            categories: ['機場'],
+            title: '搭乘長榮 BR105 班機返回台灣',
+            note: '祝旅途平安順心！',
+            jpName: '福岡空港 国際線出発ロビー',
+            mapQuery: '福岡空港 国際線ターミナル'
+          }
+        ]
+      }
+    ];
+
+    let ITINERARY = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+    const STORAGE_KEY_SHEET = 'fukuoka_trip_google_sheet_url';
+
+    // Category badge styling for the 5 allowed categories
+    const CATEGORY_STYLES = {
+      '景點': { bg: 'bg-emerald-100', text: 'text-emerald-900', border: 'border-emerald-300', icon: 'camera' },
+      '交通': { bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', icon: 'train-front' },
+      '餐廳': { bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', icon: 'utensils' },
+      '飯店': { bg: 'bg-indigo-100', text: 'text-indigo-900', border: 'border-indigo-300', icon: 'bed-double' },
+      '機場': { bg: 'bg-rose-100', text: 'text-rose-900', border: 'border-rose-300', icon: 'plane' }
+    };
+
+    let currentDay = 1;
+    let toastTimer = null;
+
+    // Extract Google Sheet ID from standard sheet URL
+    function extractSheetId(url) {
+      if (!url) return null;
+      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      return match ? match[1] : null;
+    }
+
+    // Parse CSV text safely handling quotes and line breaks
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cur.trim());
+            cur = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    // Load live itinerary from Google Sheets if configured
+    async function syncFromGoogleSheet(sheetUrl, notifyUser = false) {
+      const sheetId = extractSheetId(sheetUrl);
+      const statusEl = document.getElementById('sync-status');
+      const dotEl = document.getElementById('sync-dot');
+
+      if (!sheetId) {
+        ITINERARY = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+        statusEl.textContent = '目前使用內建最新行程';
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        renderDayButtons();
+        renderDayContent();
+        return false;
+      }
+
+      statusEl.textContent = '正在同步最新試算表...';
+      dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0';
+
+      try {
+        const csvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
+        const res = await fetch(csvUrl);
+        if (!res.ok) throw new Error('無法讀取試算表');
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) throw new Error('試算表無資料列');
+
+        const headers = rows[0].map(h => h.toLowerCase());
+        const idx = {
+          day: headers.indexOf('day'),
+          time: headers.indexOf('time'),
+          categories: headers.indexOf('categories'),
+          title: headers.indexOf('title'),
+          note: headers.indexOf('note'),
+          jpName: headers.indexOf('jpname'),
+          soloHeading: headers.indexOf('soloheading'),
+          soloDesc: headers.indexOf('solodesc'),
+          soloShops: headers.indexOf('soloshops')
+        };
+
+        if (idx.day === -1 || idx.title === -1) {
+          throw new Error('缺少必要欄位 day 或 title');
+        }
+
+        const cloned = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+        cloned.forEach(d => { d.items = []; });
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const dayNum = parseInt(cols[idx.day], 10);
+          const targetDay = cloned.find(d => d.day === dayNum);
+          if (!targetDay || !cols[idx.title]) continue;
+
+          const rawCats = idx.categories !== -1 && cols[idx.categories]
+            ? cols[idx.categories].split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+            : ['景點'];
+
+          const jpName = idx.jpName !== -1 && cols[idx.jpName] ? cols[idx.jpName] : cols[idx.title];
+
+          let soloShopping = null;
+          if (idx.soloShops !== -1 && cols[idx.soloShops]) {
+            const shopLines = cols[idx.soloShops].split(/\n|;/).map(s => s.trim()).filter(Boolean);
+            soloShopping = {
+              heading: (idx.soloHeading !== -1 && cols[idx.soloHeading]) || '各自逛街・非全員同行',
+              desc: (idx.soloDesc !== -1 && cols[idx.soloDesc]) || '以下為各自前往逛街的店家，非全員同行：',
+              shops: shopLines.map(line => {
+                const parts = line.split(/[:：-]/);
+                return {
+                  name: parts[0].trim(),
+                  detail: parts.slice(1).join('：').trim() || '各自逛街'
+                };
+              })
+            };
+          }
+
+          targetDay.items.push({
+            time: idx.time !== -1 ? (cols[idx.time] || '') : '',
+            categories: rawCats,
+            title: cols[idx.title],
+            note: idx.note !== -1 ? (cols[idx.note] || '') : '',
+            jpName: jpName,
+            mapQuery: jpName,
+            soloShopping
+          });
+        }
+
+        cloned.forEach((d, i) => {
+          if (d.items.length > 0) {
+            ITINERARY[i].items = d.items;
+          }
+        });
+
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        statusEl.textContent = `已同步試算表（${hhmm} 更新）`;
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        renderDayButtons();
+        renderDayContent();
+        if (notifyUser) showToast('已成功同步 Google 試算表！');
+        return true;
+      } catch (err) {
+        statusEl.textContent = '同步失敗，已顯示內建備份行程';
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0';
+        if (notifyUser) showToast('讀取失敗，請確認試算表已設為「知道連結者皆可檢視」');
+        return false;
+      }
+    }
+
+    // Toast notification without alert()
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Copy Japanese text to clipboard
+    function copyText(jpText) {
+      const textarea = document.createElement('textarea');
+      textarea.value = jpText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製日文：' + jpText);
+      } catch (e) {
+        showToast('請長按文字手動複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Render top sticky day buttons
+    function renderDayButtons() {
+      const container = document.getElementById('day-buttons');
+      container.innerHTML = ITINERARY.map(d => {
+        const isActive = d.day === currentDay;
+        return `
+          <button
+            type="button"
+            onclick="switchDay(${d.day})"
+            class="shrink-0 min-h-[54px] px-4 py-2 rounded-xl border-2 transition flex flex-col items-center justify-center min-w-[96px] ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+            }"
+          >
+            <span class="text-sm font-black leading-tight ${isActive ? 'text-amber-300' : 'text-slate-500'}">${d.btnTitle}</span>
+            <span class="text-base font-extrabold leading-tight mt-0.5">${d.btnDate}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render selected day's banner and schedule cards
+    function renderDayContent() {
+      const dayObj = ITINERARY.find(d => d.day === currentDay);
+      if (!dayObj) return;
+
+      const bannerEl = document.getElementById('day-banner');
+      bannerEl.innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          ${dayObj.heading}
+        </h2>
+        <p class="text-base font-medium text-slate-700 mt-2 leading-relaxed">
+          ${dayObj.summary}
+        </p>
+      `;
+
+      const listEl = document.getElementById('schedule-list');
+      listEl.innerHTML = dayObj.items.map(item => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+        const formattedTitle = item.title.replace(/\n/g, '<br/>');
+
+        const categoryBadges = item.categories.map(cat => {
+          const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES['景點'];
+          return `
+            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold px-3 py-1 rounded-lg border ${style.bg} ${style.text} ${style.border}">
+              <i data-lucide="${style.icon}" class="w-4 h-4"></i>
+              <span>${cat}</span>
+            </span>
+          `;
+        }).join('');
+
+        const soloShoppingHtml = item.soloShopping ? `
+          <div class="mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-amber-950 font-black text-base sm:text-lg">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-700 shrink-0"></i>
+              <span>${item.soloShopping.heading}</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-amber-900 mt-1.5 leading-relaxed">
+              ${item.soloShopping.desc}
+            </p>
+            <ul class="mt-3 space-y-2">
+              ${item.soloShopping.shops.map(shop => `
+                <li class="bg-white/90 border border-amber-200 rounded-xl px-3.5 py-2.5">
+                  <div class="text-base font-extrabold text-slate-900">• ${shop.name}</div>
+                  <div class="text-sm font-medium text-slate-600 mt-0.5 pl-3">${shop.detail}</div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-2xl p-4 sm:p-5 border-2 ${
+            item.highlight ? 'border-rose-400 shadow-md' : 'border-slate-200 shadow-sm'
+          }">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-base sm:text-lg font-black px-3.5 py-1 rounded-xl ${
+                item.highlight ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'
+              }">
+                ${item.time}
+              </span>
+              ${categoryBadges}
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+              ${formattedTitle}
+            </h3>
+
+            <p class="text-base sm:text-lg font-medium text-slate-700 mt-2 leading-relaxed">
+              ${item.note}
+            </p>
+
+            ${soloShoppingHtml}
+
+            <div class="mt-4 pt-3.5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="copyText('${item.jpName.replace(/'/g, "\\'")}')"
+                class="min-h-[48px] bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-900 font-bold text-base rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition"
+              >
+                <i data-lucide="copy" class="w-5 h-5 text-slate-700 shrink-0"></i>
+                <span class="truncate">複製日文：${item.jpName}</span>
+              </button>
+
+              <a
+                href="${mapUrl}"
+                target="_blank"
+                rel="noopener"
+                class="min-h-[48px] bg-blue-800 hover:bg-blue-900 active:scale-[0.98] text-white font-bold text-base rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition"
+              >
+                <i data-lucide="navigation" class="w-5 h-5 shrink-0"></i>
+                <span>開啟地圖導航</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function switchDay(dayNumber) {
+      currentDay = dayNumber;
+      renderDayButtons();
+      renderDayContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDayButtons();
+      renderDayContent();
+
+      const toggleBtn = document.getElementById('toggle-info-btn');
+      const drawer = document.getElementById('quick-info-drawer');
+      const label = document.getElementById('toggle-info-label');
+
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          label.textContent = '點我收合';
+        } else {
+          drawer.classList.add('hidden');
+          label.textContent = '點我展開';
+        }
+      });
+
+      const modal = document.getElementById('sheet-modal');
+      const openModalBtn = document.getElementById('open-sheet-modal-btn');
+      const closeModalBtn = document.getElementById('close-sheet-modal-btn');
+      const urlInput = document.getElementById('sheet-url-input');
+      const saveSheetBtn = document.getElementById('save-sheet-btn');
+      const resetSheetBtn = document.getElementById('reset-sheet-btn');
+
+      const savedSheetUrl = localStorage.getItem(STORAGE_KEY_SHEET) || PRESET_GOOGLE_SHEET_URL;
+      if (savedSheetUrl) {
+        urlInput.value = savedSheetUrl;
+        syncFromGoogleSheet(savedSheetUrl, false);
+      }
+
+      openModalBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+
+      saveSheetBtn.addEventListener('click', async () => {
+        const val = urlInput.value.trim();
+        if (!extractSheetId(val)) {
+          showToast('請貼上正確的 Google 試算表網址');
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_SHEET, val);
+        const ok = await syncFromGoogleSheet(val, true);
+        if (ok) modal.classList.add('hidden');
+      });
+
+      resetSheetBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_SHEET);
+        urlInput.value = '';
+        syncFromGoogleSheet('', false);
+        modal.classList.add('hidden');
+        showToast('已恢復使用內建行程');
+      });
+    });
+  </script>
+</body>
+</html>
